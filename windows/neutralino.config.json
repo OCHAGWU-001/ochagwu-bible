@@ -1,6 +1,6 @@
 {
   "applicationId": "com.isaac.ochagwubible",
-  "version": "2.2.0",
+  "version": "1.1.0",
   "defaultMode": "window",
   "port": 0,
   "documentRoot": "/resources/",
@@ -21,8 +21,8 @@
   "modes": {
     "window": {
       "title": "OCHAGWU Bible",
-      "width": 900,
-      "height": 760,
+      "width": 1280,
+      "height": 800,
       "minWidth": 300,
       "minHeight": 380,
       "resizable": true,
@@ -31,9 +31,10 @@
       "icon": "/resources/icons/appIcon.png",
       "enableInspector": false,
       "borderless": false,
-      "maximize": false,
+      "maximize": true,
       "hidden": false,
-      "exitProcessOnClose": true
+      "exitProcessOnClose": true,
+      "fullScreen": false
     }
   },
   "cli": {
