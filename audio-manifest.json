@@ -1,0 +1,221 @@
+{
+ "version": 1,
+ "updated": "2026-12-22",
+ "repo": "OCHAGWU-001/ochagwu-bible",
+ "books": [
+  {
+   "index": 0,
+   "name": "Genesis",
+   "slug": "genesis",
+   "chaptersTotal": 50,
+   "male": {
+    "chapters": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "bytes": 14138961,
+    "complete": false
+   },
+   "female": {
+    "chapters": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "bytes": 14648721,
+    "complete": false
+   }
+  },
+  {
+   "index": 18,
+   "name": "Psalms",
+   "slug": "psalms",
+   "chaptersTotal": 150,
+   "male": {
+    "chapters": [
+     23
+    ],
+    "bytes": 177615,
+    "complete": false
+   },
+   "female": {
+    "chapters": [
+     23
+    ],
+    "bytes": 189327,
+    "complete": false
+   }
+  },
+  {
+   "index": 19,
+   "name": "Proverbs",
+   "slug": "proverbs",
+   "chaptersTotal": 31,
+   "male": {
+    "chapters": [
+     3
+    ],
+    "bytes": 782415,
+    "complete": false
+   },
+   "female": {
+    "chapters": [
+     3
+    ],
+    "bytes": 810639,
+    "complete": false
+   }
+  },
+  {
+   "index": 22,
+   "name": "Isaiah",
+   "slug": "isaiah",
+   "chaptersTotal": 66,
+   "male": {
+    "chapters": [
+     53
+    ],
+    "bytes": 581007,
+    "complete": false
+   },
+   "female": {
+    "chapters": [
+     53
+    ],
+    "bytes": 569199,
+    "complete": false
+   }
+  },
+  {
+   "index": 39,
+   "name": "Matthew",
+   "slug": "matthew",
+   "chaptersTotal": 28,
+   "male": {
+    "chapters": [
+     5
+    ],
+    "bytes": 1532079,
+    "complete": false
+   },
+   "female": {
+    "chapters": [
+     5
+    ],
+    "bytes": 1607727,
+    "complete": false
+   }
+  },
+  {
+   "index": 42,
+   "name": "John",
+   "slug": "john",
+   "chaptersTotal": 21,
+   "male": {
+    "chapters": [
+     1,
+     3
+    ],
+    "bytes": 2566398,
+    "complete": false
+   },
+   "female": {
+    "chapters": [
+     1,
+     3
+    ],
+    "bytes": 2664414,
+    "complete": false
+   }
+  },
+  {
+   "index": 44,
+   "name": "Romans",
+   "slug": "romans",
+   "chaptersTotal": 16,
+   "male": {
+    "chapters": [
+     8
+    ],
+    "bytes": 1298319,
+    "complete": false
+   },
+   "female": {
+    "chapters": [
+     8
+    ],
+    "bytes": 1348815,
+    "complete": false
+   }
+  },
+  {
+   "index": 45,
+   "name": "1 Corinthians",
+   "slug": "1-corinthians",
+   "chaptersTotal": 16,
+   "male": {
+    "chapters": [
+     13
+    ],
+    "bytes": 408879,
+    "complete": false
+   },
+   "female": {
+    "chapters": [
+     13
+    ],
+    "bytes": 448335,
+    "complete": false
+   }
+  },
+  {
+   "index": 65,
+   "name": "Revelation",
+   "slug": "revelation",
+   "chaptersTotal": 22,
+   "male": {
+    "chapters": [
+     22
+    ],
+    "bytes": 769167,
+    "complete": false
+   },
+   "female": {
+    "chapters": [
+     22
+    ],
+    "bytes": 812175,
+    "complete": false
+   }
+  }
+ ]
+}
