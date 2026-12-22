@@ -1,4 +1,4 @@
-// OCHAGWU Bible v3.7 — Windows (Neutralino) fitting layer.
+// OCHAGWU Bible Windows v2.0 — Windows (Neutralino) fitting layer.
 // The app itself is the exact same shared source as Android v3.7
 // (index.html/style.css/app.js/audio.js/plans.js/bible-data.js + bundled
 // verse/chapter MP3s). This file only bridges the two things a desktop
@@ -34,6 +34,34 @@
       return nativeFetch(input, init);
     };
   }
+
+  // SEEK FIX (Isaac video, 22 Dec 2026): dragging the seek bar on a
+  // bundled chapter (Genesis 1 Male) reset playback to 0:00 instead of
+  // jumping. Cause: Neutralino's embedded-resource server does not
+  // answer HTTP Range requests, and Chromium/WebView2 media seeking
+  // needs Range — without it a seek reloads the file from the start.
+  // Fix, Windows-only: bundled (relative-URL) audio is fetched once
+  // into a Blob and played from an object URL, which is fully
+  // seekable locally (drag, click-to-jump and +-10s all land exactly).
+  // Streamed GitHub chapters (https) keep direct playback — GitHub's
+  // download servers do support Range. Shared/Android code untouched.
+  var NativeAudio = window.Audio;
+  if (NativeAudio) {
+    window.Audio = function (url) {
+      if (!url || /^https?:\/\//i.test(url)) return new NativeAudio(url);
+      var a = new NativeAudio();
+      var nativePlay = a.play.bind(a);
+      var ready = fetch(url)
+        .then(function (r) { if (!r.ok) throw new Error('audio fetch ' + r.status); return r.blob(); })
+        .then(function (blob) { a.src = URL.createObjectURL(blob); return a; })
+        .catch(function () { a.src = url; return a; }); // fallback: direct src
+      // app.js calls play() immediately; queue it until the blob src is
+      // set so playback starts normally (and its promise still settles).
+      a.play = function () { return ready.then(function () { return nativePlay(); }); };
+      return a;
+    };
+  }
+
   var nativeOpen = window.open ? window.open.bind(window) : null;
   window.open = function (url) {
     if (window.Neutralino && Neutralino.os && Neutralino.os.open &&
