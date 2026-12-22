@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OCHAGWU Bible</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="welcome" class="welcome"><div class="welcome-art"><svg viewBox="0 0 240 190" role="img" aria-label="Cross above two open hands with holes"><path d="M112 12h16v34h34v16h-34v62h-16V62H78V46h34z" fill="#b45309"/><path d="M28 142c25-28 58-38 84-22 8 5 8 18-2 22-26 10-55 12-82 0z" fill="#f2c49b" stroke="#92400e" stroke-width="3"/><path d="M212 142c-25-28-58-38-84-22-8 5-8 18 2 22 26 10 55 12 82 0z" fill="#f2c49b" stroke="#92400e" stroke-width="3"/><circle cx="74" cy="136" r="7" fill="#7c2d12"/><circle cx="166" cy="136" r="7" fill="#7c2d12"/></svg></div><h1>Welcome to OCHAGWU Bible</h1><p>Where you experience Christ — His Word, His peace, and His love, every day.</p><button class="primary" onclick="enterApp()">Enter</button></div>
+<div class="shell">
+<header class="topbar">
+<div class="brand"><span class="mark">✦</span><div><h1>OCHAGWU Bible</h1><p id="greeting">Good day</p></div></div>
+<label class="voice"><span>Voice</span><select id="voice"><option value="male">Male</option><option value="female">Female</option></select></label>
+</header>
+<main>
+<section class="page active" id="page-home">
+<article class="hero"><div class="hero-glow"></div>
+<p class="eyebrow">Verse of the Day</p>
+<blockquote id="daily"></blockquote><p class="ref" id="dailyRef"></p>
+<div class="actions">
+<button class="pill light" onclick="speak(current)">▶&nbsp; Listen</button>
+<button class="pill ghost" onclick="fav(current)">♡&nbsp; Save</button>
+<button class="pill ghost" onclick="shareVerse(current)">Share</button>
+<button class="pill ghost" onclick="notifyVerse()">Notify</button>
+</div></article>
+
+<section class="card">
+<h2>How do you feel today?</h2>
+<p class="sub">Choose a feeling, or tell us in your own words.</p>
+<div class="moods" id="moods"></div>
+<div class="row"><input id="feel" placeholder="e.g. anxious, grateful, tired…">
+<button class="primary" onclick="comfort()">Find verse</button></div>
+<div id="comfort"></div></section>
+
+<section class="card">
+<div class="card-head"><h2>Continue reading</h2><button class="link" onclick="go('plans')">All plans</button></div>
+<div id="continuePlan"></div></section>
+
+<section class="card">
+<div class="card-head"><h2>Saved verses</h2><button class="link" onclick="go('saved')">View all</button></div>
+<div id="favPreview"></div></section>
+<p class="note">King James Version · With love, Isaac Ochagwu Ijachi</p>
+</section>
+
+<section class="page" id="page-read">
+<h2 class="page-title">Read</h2>
+<div class="search"><span>⌕</span><input id="q" placeholder="Search verses, topics, books…"></div>
+<div class="chips" id="topics"></div><div id="results"></div>
+</section>
+
+<section class="page" id="page-bible">
+<h2 class="page-title">Bible</h2>
+<p class="sub lead">Open the Word — choose a book to read its verses.</p>
+<div class="search"><span>⌕</span><input id="bibleQ" placeholder="Search a book, verse or word — e.g. Jesus"></div><div id="bibleResults"></div><div id="books" class="books"></div><div id="bookVerses"></div></section>
+
+<section class="page" id="page-plans">
+<h2 class="page-title">Reading Plans</h2>
+<p class="sub lead">A few minutes in the Word, every day.</p>
+<div id="plans"></div>
+<section class="card custom-plan"><h2>Create your own plan</h2>
+<p class="sub">Build a plan around your own spiritual need.</p>
+<label>Plan name<input id="cpName" placeholder="e.g. My Season of Healing"></label>
+<label>Spiritual need / focus<input id="cpNeed" placeholder="e.g. peace, healing, strength, prayer"></label>
+<label>Days<select id="cpDays"><option>7</option><option>14</option><option>21</option><option>30</option></select></label>
+<button class="primary wide" onclick="createCustomPlan()">Create my plan</button>
+<div id="customPlans"></div></section></section>
+
+<section class="page" id="page-saved">
+<h2 class="page-title">Saved</h2>
+<p class="sub lead">Verses you want to return to.</p>
+<div id="favs"></div></section>
+</main>
+
+<nav class="bottomnav">
+<button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button>
+<button data-page="read" onclick="go('read')"><span>▤</span>Read</button>
+<button class="bible-tab" data-page="bible" onclick="go('bible')"><span class="book-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 10c-4-3-9-4-16-4v30c7 0 12 1 16 4 4-3 9-4 16-4V6c-7 0-12 1-16 4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 10v30" stroke="currentColor" stroke-width="3"/><path d="M24 15v12M18.5 20h11" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></span>Bible</button>
+<button data-page="plans" onclick="go('plans')"><span>✓</span>Plans</button>
+<button data-page="saved" onclick="go('saved')"><span>♡</span>Saved</button>
+</nav></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script></body></html>

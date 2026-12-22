@@ -1,0 +1,1 @@
+OCHAGWU Bible — completely free, no ads. Daily motivational verse widget + notification, How do you feel mood comfort verses, searchable KJV reader, favourites, reading plans, Isaac/Ada voices. Developed by Isaac Ochagwu Ijachi.

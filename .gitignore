@@ -1,0 +1,10 @@
+audio/chapters/*.mp3
+audio/*.mp3
+audio/packs/
+android/assets/audio/
+android/builds/
+android/obj/
+builds/
+*.apk
+*.msix
+*.keystore

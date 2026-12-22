@@ -1,0 +1,12 @@
+{
+  "name": "ochagwu-bible-windows",
+  "version": "2.2.0",
+  "private": true,
+  "description": "OCHAGWU Bible for Windows. Built by Isaac Ochagwu Ijachi.",
+  "scripts": {
+    "build": "bash build-windows.sh"
+  },
+  "devDependencies": {
+    "@neutralinojs/neu": "^11.8.0"
+  }
+}
