@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build single-file Windows EXE for OCHAGWU Bible Windows v1.1 (Android v3.7 content) (Neutralinojs,
+# Build single-file Windows EXE for OCHAGWU Bible Windows v2.0 (Android v3.7 content, seek fix) (Neutralinojs,
 # resources embedded). Same shared source as Android v3.7; only the
 # Windows fitting layer (desktop.js + neutralino.js) is added.
 set -euo pipefail
@@ -31,5 +31,5 @@ if [ ! -d node_modules ]; then npm install --no-audit --no-fund; fi
 ./node_modules/.bin/neu build --release --embed-resources
 ls -lh dist/OchagwuBible/
 cp dist/OchagwuBible/OchagwuBible-win_x64.exe ../builds/OchagwuBible.exe
-cp dist/OchagwuBible/OchagwuBible-win_x64.exe ../builds/OchagwuBible-v1.1.0-win_x64.exe
+cp dist/OchagwuBible/OchagwuBible-win_x64.exe ../builds/OchagwuBible-v2.0.0-win_x64.exe
 ls -lh ../builds/OchagwuBible.exe
