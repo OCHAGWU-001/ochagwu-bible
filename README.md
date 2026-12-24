@@ -198,3 +198,43 @@ Developed by Isaac Ochagwu Ijachi.
   Center requires a higher package version than the 2.0.0.0 already in
   certification). Submit 3 days after the initial upload goes live —
   see STORE-UPDATE-v2.0.md. Fill-screen + game fullscreen retained.
+
+## v3.8 — Clean editorial redesign (23 Dec 2026)
+- Presentation layer only; every feature preserved exactly (complete KJV
+  66/1,189/31,102, red-letter, search, Male/Female voices with verse
+  announcements, autoplay, floating player, plans 7–365 + custom, saved,
+  mood verses, offline text, audio stream/download). No ads, no Premium.
+- Design: warm paper background, ink text, one burgundy accent used
+  sparingly; serif for Scripture and headings, quiet sans for interface
+  labels; hairline rules and list rows instead of floating cards; small
+  consistent 8px radius; proper inline SVG icons (one stroke weight)
+  replacing glyph/emoji icons; no gradients or glass effects.
+- Home: verse of the day as a plain editorial block with quiet text
+  actions; comfort moods as a calm two-column list. Bible: book index
+  rows with chapter counts, underlined testament tabs. Reading view set
+  like a printed page (generous line-height, subtle verse numbers).
+  Plans: serif day-count numerals and hairline progress. Player: calm
+  paper-white bar with ink controls. Welcome: plain paper, line cross,
+  serif title.
+- Tests: all existing suites pass (test-player icon assertions updated
+  for SVG play/pause); headless tap-through of home/read/search/plans/
+  saved/player flows 22/22; screenshots inspected at phone size.
+- Version 3.8, versionCode 14. Android first for Isaac's confirmation;
+  Windows port and Store update only after he confirms.
+
+## v3.8 Windows port — approved (24 Dec 2026)
+- Isaac approved the v3.8 clean editorial redesign on 24 Dec 2026
+  (first option). Windows EXE 3.8.0 / MSIX 3.8.0.0 now carry the exact
+  same shared source as Android v3.8 (versionCode 14): complete KJV,
+  Male/Female exact voices with verse announcements, autoplay, plans,
+  saved verses, search, offline text, per-book audio stream/download.
+  Completely free, no ads, no Premium — ever.
+- Build: `bash windows/build-windows.sh` ->
+  `builds/OchagwuBible-v3.8.0-win_x64.exe`;
+  `python3 scripts/build-msix.py 3.8.0.0` ->
+  `builds/OchagwuBible_3.8.0.0_x64.msix` (identity
+  OCHAGWU.OCHAGWUBible, unsigned; Store re-signs).
+- Store: this package supersedes the prepared 2.0.1.0 / 3.7.0.0
+  packages. Submit as an existing-app update 2 days after the initial
+  Bible submission (2.0.0.0, Store ID 9NJ7MSVDKMS2) is live — not
+  while it is still in certification. See STORE-UPDATE-v3.8.md.

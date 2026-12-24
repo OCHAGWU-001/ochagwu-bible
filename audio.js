@@ -56,11 +56,14 @@
     for (var ch = 1; ch <= totalChapters; ch++) if (isAvailable(manifest, gender, bookIndex, ch)) n++;
     return n;
   }
-  // Decide how a chapter should play. Downloaded (offline) always wins,
-  // then the copy bundled in the app, then streaming (needs data/Wi-Fi).
+  // Decide how a chapter should play. The copy bundled in the app wins
+  // first: it is guaranteed current-format (verse announcements), while a
+  // chapter downloaded by an older app version may predate that format
+  // (Isaac heard old-format Genesis 1 in v3.6 because a downloaded copy
+  // shadowed the bundled one). Then downloaded (offline), then streaming.
   function chooseSource(opts) {
-    if (opts.downloaded) return 'downloaded';
     if (opts.bundled) return 'bundled';
+    if (opts.downloaded) return 'downloaded';
     if (!opts.available) return 'unavailable';
     return opts.online ? 'stream' : 'offline-prompt';
   }
