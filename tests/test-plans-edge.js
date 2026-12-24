@@ -194,4 +194,15 @@ check('custom words pull matching verses in after the curated picks', () => {
     'curated peace picks still lead the plan');
 });
 
+check('matchedNeeds ignores 1-2 letter words (no prefix false matches)', () => {
+  assert.deepStrictEqual(BP.matchedNeeds('a i to of', 'peace'), []);
+  assert.deepStrictEqual(BP.matchedNeeds('I am in debt', 'peace').map(n => n.key),
+    ['provision']);
+});
+check('matchedNeeds does not let a repeated word outrank broader matches', () => {
+  const keys = BP.matchedNeeds('money money money marriage husband', 'peace')
+    .map(n => n.key);
+  assert.strictEqual(keys[0], 'love', keys.join(','));
+});
+
 console.log('test-plans-edge: ' + checks + ' checks, all assertions passed');
