@@ -183,6 +183,10 @@
   function recommend(bible, needKey, customText, days) {
     days = validateDays(days);
     if (!days) return null;
+    // Without the bundled KJV there is nothing real to recommend: return
+    // null (the UI already toasts on null) instead of a plan object with
+    // zero verses that looks like success.
+    if (!bible || !bible.length) return null;
     var primary = needByKey(needKey);
     var seen = {}, pool = [];
     function addRefs(refs) {
@@ -217,6 +221,9 @@
         }
       }
     }
+    // A plan must hold exactly one verse per day; never hand back a
+    // short plan as if it were complete.
+    if (pool.length < days) return null;
     return {
       need: primary,
       days: days,

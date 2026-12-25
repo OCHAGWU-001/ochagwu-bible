@@ -205,4 +205,13 @@ check('matchedNeeds does not let a repeated word outrank broader matches', () =>
   assert.strictEqual(keys[0], 'love', keys.join(','));
 });
 
+check('recommend returns null without a usable Bible, not an empty plan', () => {
+  assert.strictEqual(BP.recommend(null, 'peace', '', 7), null);
+  assert.strictEqual(BP.recommend(undefined, 'peace', '', 7), null);
+  assert.strictEqual(BP.recommend([], 'peace', '', 7), null);
+});
+check('recommend returns null when the Bible cannot fill every day', () => {
+  const tiny = [{ name: 'Genesis', chapters: [['In the beginning God created the heaven and the earth.']] }];
+  assert.strictEqual(BP.recommend(tiny, 'peace', '', 7), null);
+});
 console.log('test-plans-edge: ' + checks + ' checks, all assertions passed');
