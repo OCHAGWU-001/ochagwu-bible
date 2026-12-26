@@ -214,4 +214,11 @@ check('recommend returns null when the Bible cannot fill every day', () => {
   const tiny = [{ name: 'Genesis', chapters: [['In the beginning God created the heaven and the earth.']] }];
   assert.strictEqual(BP.recommend(tiny, 'peace', '', 7), null);
 });
+check('needByKey tolerates capitals and stray spaces (26 Dec 2026)', () => {
+  assert.strictEqual(BP.needByKey('Peace').key, 'peace');
+  assert.strictEqual(BP.needByKey('  HEALING ').key, 'healing');
+  const r = BP.recommend(BIBLE, 'Peace', '', 7);
+  assert.strictEqual(r.need.key, 'peace');
+  assert.strictEqual(r.recommended[0].ref, 'John 14:27');
+});
 console.log('test-plans-edge: ' + checks + ' checks, all assertions passed');

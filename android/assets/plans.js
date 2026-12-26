@@ -89,7 +89,10 @@
   function plain(t) { return String(t || '').replace(/[\{\}\[\]]/g, ''); }
 
   function needByKey(key) {
-    for (var i = 0; i < NEEDS.length; i++) if (NEEDS[i].key === key) return NEEDS[i];
+    // Keys arrive from UI/storage and may carry capitals or stray spaces;
+    // 'Peace' must not silently fall back to the general-growth plan.
+    var k = String(key || '').trim().toLowerCase();
+    for (var i = 0; i < NEEDS.length; i++) if (NEEDS[i].key === k) return NEEDS[i];
     return NEEDS[NEEDS.length - 1];
   }
 
