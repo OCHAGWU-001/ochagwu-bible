@@ -91,14 +91,18 @@
   function needByKey(key) {
     // Keys arrive from UI/storage and may carry capitals or stray spaces;
     // 'Peace' must not silently fall back to the general-growth plan.
-    var k = String(key || '').trim().toLowerCase();
+    var k = String(key || '').slice(0, 64).trim().toLowerCase();
     for (var i = 0; i < NEEDS.length; i++) if (NEEDS[i].key === k) return NEEDS[i];
     return NEEDS[NEEDS.length - 1];
   }
 
   // "1 Corinthians 13:4" -> {book, chapter, verse, ref, text} from bundled KJV.
   function resolveRef(bible, ref) {
-    var m = String(ref).match(/^(.+?)\s+(\d+):(\d+)$/);
+    // Cap before the regex (input-length/ReDoS rule): a real reference
+    // like "2 Chronicles 7:14" is far shorter than 80 chars.
+    var text = String(ref || '');
+    if (text.length > 80) return null;
+    var m = text.match(/^(.+?)\s+(\d+):(\d+)$/);
     if (!m || !bible) return null;
     var name = m[1].trim().toLowerCase().replace(/^psalm$/, 'psalms');
     for (var i = 0; i < bible.length; i++) {
@@ -125,7 +129,7 @@
     // Ignore 1-2 letter words: prefix matching would let "a"/"i" match any
     // keyword starting with that letter and pull in unrelated needs.
     // De-duplicate so repeating one word cannot outrank broader matches.
-    var words = String(customText || '').toLowerCase().split(/[^a-z]+/)
+    var words = String(customText || '').slice(0, 500).toLowerCase().split(/[^a-z]+/)
       .filter(function (w, i, all) { return w.length >= 3 && all.indexOf(w) === i; });
     if (!words.length) return [];
     return NEEDS.filter(function (n) { return n.key !== primaryKey; })

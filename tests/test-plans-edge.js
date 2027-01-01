@@ -221,4 +221,11 @@ check('needByKey tolerates capitals and stray spaces (26 Dec 2026)', () => {
   assert.strictEqual(r.need.key, 'peace');
   assert.strictEqual(r.recommended[0].ref, 'John 14:27');
 });
+check('over-long plan input is capped before matching/parsing (1 Jan 2027)', () => {
+  assert.strictEqual(BP.matchedNeeds('money ' + 'word '.repeat(1000), 'peace')[0].key,
+    'provision'); // real words at the start still match
+  assert.strictEqual(BP.resolveRef(BIBLE, 'John 14:27' + ' '.repeat(100)), null);
+  assert.strictEqual(BP.resolveRef(BIBLE, 'John 14:27').ref, 'John 14:27');
+  assert.strictEqual(BP.needByKey('peace' + 'x'.repeat(100)).key, 'growth');
+});
 console.log('test-plans-edge: ' + checks + ' checks, all assertions passed');
