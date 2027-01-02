@@ -228,4 +228,11 @@ check('over-long plan input is capped before matching/parsing (1 Jan 2027)', () 
   assert.strictEqual(BP.resolveRef(BIBLE, 'John 14:27').ref, 'John 14:27');
   assert.strictEqual(BP.needByKey('peace' + 'x'.repeat(100)).key, 'growth');
 });
+check('junk Bible rows are skipped, not thrown on (2 Jan 2027)', () => {
+  const junk = [null, undefined, {}, { name: 'John' },
+    { name: 'John', chapters: [['In the beginning was the Word.']] }];
+  assert.strictEqual(BP.resolveRef(junk, 'John 1:1').ref, 'John 1:1');
+  assert.strictEqual(BP.resolveRef([null], 'John 1:1'), null);
+  assert.strictEqual(BP.recommend([null, {}], 'peace', '', 7), null);
+});
 console.log('test-plans-edge: ' + checks + ' checks, all assertions passed');

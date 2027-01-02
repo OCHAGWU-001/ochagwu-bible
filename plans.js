@@ -106,6 +106,10 @@
     if (!m || !bible) return null;
     var name = m[1].trim().toLowerCase().replace(/^psalm$/, 'psalms');
     for (var i = 0; i < bible.length; i++) {
+      // Skip junk rows (null / missing name or chapters) instead of
+      // throwing: one bad entry must not kill every plan lookup.
+      if (!bible[i] || typeof bible[i].name !== 'string' ||
+          !Array.isArray(bible[i].chapters)) continue;
       if (bible[i].name.toLowerCase() === name) {
         var ch = +m[2], v = +m[3];
         var chapter = bible[i].chapters[ch - 1];
@@ -155,6 +159,7 @@
     var hits = [];
     for (var bi = 0; bi < bible.length; bi++) {
       var b = bible[bi];
+      if (!b || typeof b.name !== 'string' || !Array.isArray(b.chapters)) continue;
       for (var ci = 0; ci < b.chapters.length; ci++) {
         var verses = b.chapters[ci];
         for (var vi = 0; vi < verses.length; vi++) {
@@ -216,6 +221,8 @@
     // walk Psalms/Proverbs in order until the plan is full.
     if (pool.length < want && bible) {
       for (var bi = 0; bi < bible.length && pool.length < want; bi++) {
+        if (!bible[bi] || typeof bible[bi].name !== 'string' ||
+            !Array.isArray(bible[bi].chapters)) continue;
         for (var ci = 0; ci < bible[bi].chapters.length && pool.length < want; ci++) {
           for (var vi = 0; vi < bible[bi].chapters[ci].length && pool.length < want; vi++) {
             var ref = bible[bi].name + ' ' + (ci + 1) + ':' + (vi + 1);
